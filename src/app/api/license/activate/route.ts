@@ -21,8 +21,21 @@ export async function POST(req: Request) {
 
   await licenses.updateOne(
     { _id: license._id },
-    { $set: { hwid, status: "active", activatedAt: license.activatedAt || new Date(), lastSeenAt: new Date() },
-      $push: { activations: { id: randomUUID(), hwid, at: new Date() } } }
+    {
+      $set: {
+        hwid,
+        status: "active",
+        activatedAt: license.activatedAt || new Date(),
+        lastSeenAt: new Date()
+      },
+      $push: {
+        activations: {
+          id: randomUUID(),
+          hwid,
+          at: new Date()
+        }
+      }
+    } as any
   );
   const token = await issueLicenseToken(String(license._id), hwid);
   return NextResponse.json({ ok: true, token, expiresAt: license.expiresAt || null });
