@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const hwid = typeof data?.hwid === "string" ? data.hwid.trim() : "";
   if (!key || !hwid || hwid.length > 256) return jsonError("key dan hwid wajib diisi");
   const database = await db();
-  const licenses = database.collection("licenses");
+  const licenses = database.collection<any>("licenses");
   const license = await licenses.findOne({ key });
   if (!license) return jsonError("LICENSE_NOT_FOUND", 404);
   if (license.status === "revoked") return jsonError("LICENSE_REVOKED", 403);
